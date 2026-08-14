@@ -1,0 +1,84 @@
+<mxfile host="65bd71144e">
+    <diagram id="MR8LG6szSONEZaibKDqW" name="Page-1">
+        <mxGraphModel dx="1505" dy="704" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="38" value="&lt;b&gt;Gym&lt;/b&gt;&lt;hr/&gt;gymId: int&lt;br/&gt;nom: string&lt;br/&gt;adresse: string&lt;br/&gt;telephone: string" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+                    <mxGeometry x="80" y="80" width="260" height="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="39" value="&lt;b&gt;Membre&lt;/b&gt;&lt;hr/&gt;membreId: int&lt;br/&gt;nom: string&lt;br/&gt;prenom: string&lt;br/&gt;adresse: string&lt;br/&gt;dateNaissance: Date&lt;br/&gt;sexe: string" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+                    <mxGeometry x="420" y="75" width="290" height="155" as="geometry"/>
+                </mxCell>
+                <mxCell id="40" value="&lt;b&gt;Session&lt;/b&gt;&lt;hr/&gt;sessionId: int&lt;br/&gt;typeSport: string&lt;br/&gt;horaire: DateTime&lt;br/&gt;capaciteMax: int = 20" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+                    <mxGeometry x="80" y="320" width="280" height="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="41" value="&lt;b&gt;Entraineur&lt;/b&gt;&lt;hr/&gt;coachId: int&lt;br/&gt;nom: string&lt;br/&gt;prenom: string&lt;br/&gt;age: int&lt;br/&gt;specialite: string" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+                    <mxGeometry x="350" y="560" width="290" height="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="42" value="&lt;b&gt;InscriptionSession&lt;/b&gt;&lt;hr/&gt;dateInscription: DateTime&lt;br/&gt;statut: string&lt;hr/&gt;membreId: int (FK)&lt;br/&gt;sessionId: int (FK)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+                    <mxGeometry x="780" y="250" width="310" height="190" as="geometry"/>
+                </mxCell>
+                <mxCell id="43" value="&lt;b&gt;Encadrement&lt;/b&gt;&lt;hr/&gt;coachId: int (FK)&lt;br/&gt;sessionId: int (FK)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+                    <mxGeometry x="770" y="560" width="310" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="44" value="Contrainte : max 20 membres / session" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;" vertex="1" parent="1">
+                    <mxGeometry x="80" y="737" width="280" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="45" value="Contrainte : max 2 coachs / session" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;" vertex="1" parent="1">
+                    <mxGeometry x="775" y="737" width="290" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="46" value="inscription&#xa;1 — 0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" edge="1" parent="1" source="38" target="39">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="47" value="organise&#xa;1 — 0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" edge="1" parent="1" source="38" target="40">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="48" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" edge="1" parent="1" source="39" target="42">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="49" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="40" target="42">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="400" y="395"/>
+                            <mxPoint x="400" y="360"/>
+                            <mxPoint x="570" y="360"/>
+                            <mxPoint x="570" y="345"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="50" value="participe (via InscriptionSession)&#xa;0..* — 0..20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=none;exitX=0.25;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="1" source="39">
+                    <mxGeometry x="-0.2308" y="20" relative="1" as="geometry">
+                        <mxPoint x="440" y="145" as="sourcePoint"/>
+                        <mxPoint x="300" y="310" as="targetPoint"/>
+                        <Array as="points">
+                            <mxPoint x="493" y="250"/>
+                            <mxPoint x="300" y="250"/>
+                            <mxPoint x="300" y="320"/>
+                        </Array>
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="51" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;" edge="1" parent="1" source="41" target="43">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="52" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;entryX=0.25;entryY=0;entryDx=0;entryDy=0;exitX=1;exitY=0.75;exitDx=0;exitDy=0;" edge="1" parent="1" source="40" target="43">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="400" y="433"/>
+                            <mxPoint x="400" y="470"/>
+                            <mxPoint x="780" y="470"/>
+                            <mxPoint x="780" y="520"/>
+                            <mxPoint x="848" y="520"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="53" value="encadre (via Encadrement)&#xa;0..* — 0..2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=none;" edge="1" parent="1" source="41" target="40">
+                    <mxGeometry x="0.2055" y="-15" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
